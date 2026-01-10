@@ -1,0 +1,86 @@
+#Implement this features: 
+⭐ 1. Unbounded Query Detection (you already proposed this)
+
+Keep it.
+
+Detect:
+
+SQL without LIMIT / WHERE
+
+ORM calls like findAll() / .all() without filters
+
+Pagination missing in controllers/services
+
+Output:
+
+File
+
+Line
+
+Query snippet
+
+Risk label: High (Full Table Scan)
+
+This is a production-grade insight.
+
+⭐ 2. Configuration Drift Detection
+
+What it is:
+Detect config files that changed often or differ across environments.
+
+Examples:
+
+.env
+
+config/*.yml
+
+settings.py
+
+application.properties
+
+Why it’s good:
+Config drift causes:
+
+Prod-only bugs
+
+“Works on my machine”
+
+Silent outages
+
+How to implement (fast):
+
+Track churn on config files
+
+Flag configs with high churn or recent edits
+
+Pitch line:
+
+“We detect configuration instability that often leads to environment-specific failures.”
+
+⭐ 3. Dead / Unused File Detection
+
+What it is:
+Files that:
+
+Haven’t changed in a long time
+
+Are not imported / referenced anywhere
+
+Why it’s good:
+Dead code:
+
+Increases cognitive load
+
+Hides vulnerabilities
+
+Inflates repo size
+
+How to implement:
+
+Last modified timestamp
+
+Simple import/reference scan
+
+Flag “possibly unused”
+
+Judges LOVE this one.
